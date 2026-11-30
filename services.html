@@ -27,6 +27,9 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
+  <!-- Custom CSS File -->
+  <link href="assets/css/custom.css" rel="stylesheet">
+
   <!-- =======================================================
   * Template Name: Personal
   * Template URL: https://bootstrapmade.com/personal-free-resume-bootstrap-template/
@@ -94,7 +97,7 @@
 
           <div class="container mt-5" data-aos="fade-up">
             <h3 class="mb-4">Kainos</h3>
-            <table class="table table-bordered table-hover">
+            <table id="services-table" class="table table-bordered table-hover">
               <thead>
                 <tr>
                   <th>Paslauga</th>
@@ -121,10 +124,15 @@
               </tbody>
             </table>
           </div>
+            <div class="container mt-5 text-center" data-aos="fade-up">
+              <h3 class="mb-3">Užsakymo būsena</h3>
+              <div class="loading-spinner"></div>
+              <p class="mt-2" style="opacity:0.7; font-size:0.9rem;">Apdorojama...</p>
+            </div>
           <div class="row mt-5">
             <div class="col-md-6" data-aos="fade-up">
               <h3 class="mb-3">Naudojamos technologijos</h3>
-              <ul>
+              <ul id="tech-list">
                 <li>HTML5</li>
                 <li>CSS3</li>
                 <li>JavaScript</li>
@@ -134,7 +142,7 @@
 
             <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
               <h3 class="mb-3">Frontend Development etapai</h3>
-              <ol>
+              <ol id="steps-list">
                 <li>Reikalavimų ir tikslų aptarimas su klientu</li>
                 <li>
                   Svetainės struktūros ir dizaino planavimas
@@ -146,6 +154,35 @@
                 <li>HTML, CSS ir JavaScript kodo rašymas</li>
                 <li>Testavimas skirtinguose naršyklėse ir įrenginiuose</li>
               </ol>
+            </div>
+          </div>
+
+          <div class="row mt-5">
+            <div class="col-lg-6" data-aos="fade-up">
+              <h3 class="mb-3">Darbo demonstracija</h3>
+              <video width="100%" controls>
+                <source src="assets/media/typing-demo.mp4" type="video/mp4">
+                Jūsų naršyklė nepalaiko vaizdo įrašo rodymo.
+              </video>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+              <h3 class="mb-3">Trumpas pristatymas</h3>
+              <div class="ratio ratio-16x9">
+                <iframe src="https://www.youtube.com/embed/BoUVIhtqjAw"
+                  title="YouTube video"
+                  allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mt-4">
+            <div class="col-12" data-aos="fade-up">
+              <h3 class="mb-3">Garso efektas</h3>
+              <audio controls>
+                <source src="assets/media/clock-ticking.mp3" type="audio/mpeg">
+                Jūsų naršyklė nepalaiko garso įrašo grojimo.
+              </audio>
             </div>
           </div>
 
