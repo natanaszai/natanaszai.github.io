@@ -196,6 +196,20 @@ const levels = [
   { level: 4, min: 300, max: Infinity, rank: 'Profesionalas' },
 ];
 
+function updateUserIcon(level) {
+  const icon = document.getElementById('user-level-icon');
+
+  if (level === 1) {
+    icon.src = 'assets/img/character-lvl4.svg';
+  } else if (level === 2) {
+    icon.src = 'assets/img/character-lvl3.svg';
+  } else if (level === 3) {
+    icon.src = 'assets/img/character-lvl2.svg';
+  } else if (level === 4) {
+    icon.src = 'assets/img/character-lvl1.svg';
+  }
+}
+
 // Bendras XP ir lygio atnaujinimas
 function updateProgress() {
   const totalXP = skills
@@ -204,7 +218,8 @@ function updateProgress() {
 
   const currentLevel = levels.find(lvl => totalXP >= lvl.min && totalXP <= lvl.max);
 
-  // --- Statistiks ---
+  updateUserIcon(currentLevel.level);   // ← новая строка, вставить именно здесь
+
   const totalSkills = skills.length;
   const doneSkills = skills.filter(skill => skill.status === 'atlikta').length;
   const donePercent = Math.round((doneSkills / totalSkills) * 100);
