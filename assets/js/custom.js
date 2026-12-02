@@ -210,6 +210,26 @@ function updateUserIcon(level) {
   }
 }
 
+// Achievement update
+function updateAchievements(doneCount, level) {
+  const achievements = [
+    { id: 'achievement-1', unlocked: doneCount >= 1 },
+    { id: 'achievement-2', unlocked: doneCount >= 4 },
+    { id: 'achievement-3', unlocked: level === 4 },
+  ];
+
+  achievements.forEach(a => {
+    const card = document.getElementById(a.id);
+    if (a.unlocked) {
+      card.classList.add('unlocked');
+      card.classList.remove('locked');
+    } else {
+      card.classList.add('locked');
+      card.classList.remove('unlocked');
+    }
+  });
+}
+
 // Bendras XP ir lygio atnaujinimas
 function updateProgress() {
   const totalXP = skills
@@ -227,6 +247,8 @@ function updateProgress() {
   document.getElementById('stat-total').textContent = totalSkills;
   document.getElementById('stat-done').textContent = doneSkills;
   document.getElementById('stat-percent').textContent = `${donePercent}%`;
+
+  updateAchievements(doneSkills, currentLevel.level);
 
   document.getElementById('xp-total').textContent = `${totalXP} XP`;
   document.getElementById('xp-rank').textContent = `${currentLevel.level} lygis — ${currentLevel.rank}`;
@@ -283,9 +305,35 @@ function updateSkillStatus(id, newStatus) {
   const skill = skills.find(s => s.id === id);
   skill.status = newStatus;
 
+  saveSkillsToStorage();
   renderSkillCards();
   updateProgress();
 }
 
+// ============localStorage============
+
+const STORAGE_KEY = 'skillKanbanData';
+
+// save skills to localStorage
+function saveSkillsToStorage() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(skills));
+}
+
+// load skills from localStorage
+function loadSkillsFromStorage() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if (saved) {
+    const savedSkills = JSON.parse(saved);
+    savedSkills.forEach(savedSkill => {
+      const skill = skills.find(s => s.id === savedSkill.id);
+      if (skill) {
+        skill.status = savedSkill.status;
+      }
+    });
+  }
+}
+
+loadSkillsFromStorage();
 renderSkillCards();
 updateProgress();

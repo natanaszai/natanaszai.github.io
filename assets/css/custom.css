@@ -641,3 +641,48 @@ button[type="submit"]:disabled:hover {
   font-size: 0.85rem;
   opacity: 0.75;
 }
+
+/* ===============Achievements=============== */
+
+.achievement-card {
+  text-align: center;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: var(--surface-color);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+.achievement-card .achievement-icon {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: var(--default-color);
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.achievement-card h5 {
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.achievement-card p {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin: 0;
+}
+
+.achievement-card.locked {
+  opacity: 0.45;
+}
+
+.achievement-card.unlocked {
+  border-color: var(--accent-color);
+  opacity: 1;
+  box-shadow: 0 0 20px rgba(24, 210, 110, 0.25);
+}
+
+.achievement-card.unlocked .achievement-icon {
+  color: var(--accent-color);
+  opacity: 1;
+}
